@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f3ece4">
+<title>Squishead 擠頭殼</title>
+<style>
+  :root { --bg: #f3ece4; --ink: #3a2a22; --card: rgba(255,255,255,.88); --accent: #ff7a6b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+    touch-action: none; -webkit-user-select: none; user-select: none; overscroll-behavior: none; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #intro { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(243,236,228,.82);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 10; padding: 16px; text-align: center; }
+  #intro[hidden] { display: none; }
+  #intro h1 { margin: 0 0 4px; font-size: 34px; letter-spacing: .02em; }
+  #intro p { margin: 6px 0; line-height: 1.6; }
+  #start { margin-top: 18px; font: inherit; font-size: 20px; font-weight: 700; padding: 14px 40px; border: 0;
+    border-radius: 999px; background: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(255,122,107,.35); }
+  #start:active { transform: scale(.96); }
+  #panel { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5;
+    background: var(--card); border-radius: 14px; padding: 6px 12px; font-size: 14px; max-width: calc(100vw - 24px);
+    box-shadow: 0 2px 10px rgba(0,0,0,.08); touch-action: auto; }
+  #panel summary { cursor: pointer; padding: 4px 0; font-weight: 600; }
+  #panel label { display: grid; grid-template-columns: 5.5em 1fr 2.6em; align-items: center; gap: 8px; margin: 8px 0; }
+  #panel label.check { display: flex; }
+  #panel input[type=range] { width: 100%; min-width: 120px; }
+  #readout { position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 0; right: 0; text-align: center;
+    font: 12px ui-monospace, Menlo, monospace; z-index: 5; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="intro">
+  <div>
+    <h1>Squishead 擠頭殼</h1>
+    <p>有一顆頭被關在你的手機裡。<br>用力搖，看它撞牆變扁。</p>
+    <p style="font-size:13px;opacity:.7">原型第 1 版：先試手感，拍照換臉之後再加</p>
+    <button id="start">開始搖</button>
+  </div>
+</div>
+
+<div id="readout" hidden></div>
+
+<details id="panel">
+  <summary>調整手感</summary>
+  <label>搖晃力道 <input id="gain" type="range" min="2" max="25" step="1"> <span id="gain-v"></span></label>
+  <label>硬度 <input id="stiff" type="range" min="0.02" max="0.8" step="0.01"> <span id="stiff-v"></span></label>
+  <label>果凍感 <input id="squish" type="range" min="0" max="1" step="0.05"> <span id="squish-v"></span></label>
+  <label>反彈 <input id="bounce" type="range" min="0" max="0.9" step="0.05"> <span id="bounce-v"></span></label>
+  <label class="check"><input id="invert" type="checkbox"> 方向反了（頭往錯的方向跑時勾這個）</label>
+  <label class="check"><input id="debug" type="checkbox"> 顯示加速度數值</label>
+</details>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
